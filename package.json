@@ -1,0 +1,46 @@
+{
+  "name": "skillsmanifest",
+  "version": "1.0.0",
+  "description": "Apply declarative skill groups through the skills CLI.",
+  "type": "module",
+  "bin": {
+    "skillsmanifest": "dist/cli.js"
+  },
+  "files": ["dist", "examples", "README.md"],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc --noEmit",
+    "start": "node dist/cli.js",
+    "pretest": "npm run build",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
+    "pretest:smoke": "npm run build",
+    "test:smoke": "node tests/smoke.ts",
+    "prepack": "npm run build"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["**/tests/**/*.test.ts"],
+    "extensionsToTreatAsEsm": [".ts"],
+    "moduleNameMapper": {
+      "^(\\.{1,2}/.*)\\.js$": "$1"
+    },
+    "transform": {
+      "^.+\\.ts$": "<rootDir>/tests/transformer.ts"
+    }
+  },
+  "dependencies": {
+    "chalk": "^6.0.1",
+    "commander": "^15.1.0",
+    "jest": "^30.5.2",
+    "js-yaml": "^3.15.3"
+  },
+  "devDependencies": {
+    "@jest/globals": "^30.5.2",
+    "@types/js-yaml": "^3.12.10",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.9.3"
+  }
+}

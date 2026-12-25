@@ -1,0 +1,16 @@
+version: 1
+agent: codex
+skillGroups:
+  review:
+    scope: global
+    skills:
+      - name: Grill Me
+        description: Review plans through focused questions.
+        source: https://github.com/mattpocock/skills#688f28b1fffc493a91d0d92f4a41ec1a8a853194
+        skill: grill-me
+    packs:
+      - name: Matt Pocock Skills
+        description: Install every skill from this repository.
+        source: https://github.com/mattpocock/skills#688f28b1fffc493a91d0d92f4a41ec1a8a853194
+    options:
+      skip: true
